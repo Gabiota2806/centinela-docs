@@ -3,13 +3,15 @@
 
 ---
 
-## 📅 Última Actualización (Sesión 6)
-- **Fecha y Hora:** 27 de Octubre de 2026 – 02:45
+## 📅 Última Actualización (Sesión 6 - Cierre de Sesión en PC Escritorio)
+- **Fecha y Hora:** 27 de Octubre de 2026 – 14:15
 - **Dispositivo emisor:** PC Escritorio (Gabriel Pineda)
 - **Hito alcanzado:** 
-  1. **Configuración de Jira Software:** Carga y estructuración del proyecto `Centinela` (`CEN`, Tablero 102). Sprint 1 cerrado formalmente con HU00 y 6 subtareas (T1.1 a T1.6) en "Listo" (24 SP / 36 hs). Sprint 2 ("Sprint 2: Repositorio y BD", ID: 187) activado con HU01 (CEN-10) y tarea T2.1 en "En curso" (*In Progress*).
-  2. **Análisis de Relevamiento de Campo (CAPS Codda):** Conexión vía Google Sheets API a las respuestas de enfermería del CAPS Luis María Codda y compilación de `Plan de Trabajo/Analisis_Entrevista_CAPS_Codda.md`, validando el 100% de los requerimientos clínicos y arquitectónicos (SIGHO 4.0, Ficha SFI, Clinical Override y Offline-First).
-  3. **Estrategia de Versionado Documental y Repositorio GitHub:** Inicialización del repositorio Git de documentación en `Proyecto/`, publicación del repositorio privado [`Gabiota2806/centinela-docs`](https://github.com/Gabiota2806/centinela-docs) en GitHub, commit y tag inicial `v1.0.0`, y generación de la versión `v1.1.0` con la incorporación del análisis de campo.
+  1. **Configuración Integral de Jira:** Estructuración y limpieza del proyecto `Centinela` (`CEN`). Sprint 1 cerrado en "Listo" (24 SP / 36 hs). Sprint 2 activado. Asignación directa y formal de miembros (`accountId`) en cada tarea en lugar de nombres en el título (Valeria Budiño, Enrique González y Gabriel Pineda) y mantenimiento de horas como Story Points. Tarea T2.1 en "En curso" (*In Progress*).
+  2. **Análisis de Relevamiento de Campo (CAPS Codda):** Integración con Google Sheets para procesar la entrevista de enfermería del CAPS Luis María Codda y compilación de `Plan de Trabajo/Analisis_Entrevista_CAPS_Codda.md`, validando empíricamente los 8 requerimientos principales (SIGHO 4.0, Ficha SFI, Clinical Override y Offline-First).
+  3. **Justificación Arquitectónica SOLID (Enums PHP 8.3):** Elaboración y versionado de `Plan de Trabajo/Justificacion_Arquitectonica_Roles_Enum_SOLID.md` fundamentando la adopción de Enums para dominios cerrados/regulados desacoplados con Gates/Policies de Laravel.
+  4. **Repositorio de Documentación:** Publicación del repositorio privado [`Gabiota2806/centinela-docs`](https://github.com/Gabiota2806/centinela-docs) en GitHub con tags semánticos `v1.0.0` y `v1.1.0`.
+  5. **Repositorio de Código Laravel (`Centinela`):** Creación del directorio hermano `../Centinela`, boilerplate limpio de Laravel 13 con Livewire 3, Breeze, TailwindCSS, `docker-compose.yml` para PostgreSQL 16 + PostGIS, Enum `UserRole` y Gates de autorización. Publicación del repositorio privado [`Gabiota2806/centinela`](https://github.com/Gabiota2806/centinela) con ramas `main` y `develop`.
 
 ---
 
@@ -20,17 +22,24 @@
 3. **Documentos Clave Disponibles:**
    - **`Plan de Trabajo/Plan_de_Trabajo_TIF.md`**: Documento formal completo con antecedentes, arquitectura distribuida Edge-to-Hub (Mermaid), matriz de 4 roles RBAC, resiliencia offline, requerimientos RF01 a RF12, RNF01 a RNF06, matriz de 8 Sprints (285 hs), Backlog de Jira, PERT/Gantt y articulación curricular.
    - **`Plan de Trabajo/Analisis_Entrevista_CAPS_Codda.md`**: Documento formal de relevamiento empírico y validación de requerimientos con el personal de salud del CAPS Dr. Luis María Codda (Barrio Bernardino Rivadavia / Lote 4).
+   - **`Plan de Trabajo/Justificacion_Arquitectonica_Roles_Enum_SOLID.md`**: Justificación formal ante tribunal docente sobre la adopción de Enums nativos PHP 8.3 y desacoplamiento con Gates/Policies bajo principios SOLID y DDD.
    - **`Cuestionario_Roles_y_Arquitectura_Multitenant.md`**: Documento de debate grupal completado con los acuerdos técnicos de los 5 ejes.
    - **`Plan de Trabajo/Entrevista_Personal_Salud_CAPS.md`**: Instrumento formal de relevamiento de campo para el personal de salud de los CAPS de Formosa.
    - **`Plan de Trabajo/Formulario_Google_Relevamiento_CAPS.md`**: Plantilla unificada lista para copiar y pegar en Google Forms.
    - **Repositorio de Documentación:** [`Gabiota2806/centinela-docs`](https://github.com/Gabiota2806/centinela-docs) (Privado, con tags `v1.0.0` y `v1.1.0`).
+   - **Repositorio de Código del Sistema:** [`Gabiota2806/centinela`](https://github.com/Gabiota2806/centinela) (Privado, ramas `main` y `develop`).
 
 ---
 
-## 🔜 Próximos Pasos Inmediatos
-1. Crear el repositorio de código hermano en `Documentos/TUP/Cuarto Cuatrimestre/TIF/Centinela` y configurar las ramas bajo GitFlow (`main`, `develop`) para cerrar la tarea **T2.1** ([CEN-11](https://gabrielp2806.atlassian.net/browse/CEN-11)).
-2. Proceder con **T2.2** ([CEN-12](https://gabrielp2806.atlassian.net/browse/CEN-12), Inicialización de Laravel 13.x y TailwindCSS) y **T2.3** ([CEN-13](https://gabrielp2806.atlassian.net/browse/CEN-13), PostgreSQL 16 con PostGIS).
-3. Presentación formal del Plan de Trabajo a los docentes Mg. Federico Britez y Lic. Eduardo Roig para la aprobación definitiva del TFI.
+## 🔜 Próximos Pasos Inmediatos (Para continuar en la Notebook)
+1. **Sincronización en la Notebook:**
+   - En la carpeta de documentación (`Proyecto/`): ejecutar `git pull`.
+   - En la carpeta de código (`Centinela/`): clonar o ejecutar `git pull origin develop`.
+2. **Entorno Local en la Notebook:**
+   - Levantar la base de datos local con `docker compose up -d` en `Centinela/`.
+   - Ejecutar migraciones con `php artisan migrate`.
+3. **Desarrollo del Sprint 2:**
+   - Continuar con **T2.1** ([`CEN-11`](https://gabrielp2806.atlassian.net/browse/CEN-11)) y coordinar con Valeria (**T2.2**, maquetación Livewire/Tailwind) y Enrique (**T2.3** / **T2.4**, persistencia y diagrama ER).
 
 ---
 
@@ -89,9 +98,13 @@
 - **Verificación y Configuración de Jira:** Operación exitosa de credenciales vía Jira MCP Server en el proyecto `Centinela` (`CEN`, Tablero 102). Creación de Épicas `CEN-1` (Sprint 1) y `CEN-2` (Sprint 2).
 - Carga de HU00 (`CEN-3`) y 6 subtareas (T1.1 a T1.6, `CEN-4` a `CEN-9`) asociadas al Sprint 1 (186), transicionadas a "Listo" (*Done*) y cierre formal del Sprint 1.
 - Creación y activación de Sprint 2 (`187`, "Sprint 2: Repositorio y BD") con Historia HU01 (`CEN-10`) y subtareas T2.1 a T2.6 (`CEN-11` a `CEN-16`), dejando T2.1 en "En curso" (*In Progress*).
+- **Limpieza de Jira y Asignación de Miembros:** Actualización de títulos eliminando nombres y horas del texto, asignando formalmente a cada integrante vía `accountId` (Valeria, Enrique, Gabriel) e imputando la estimación en el campo nativo de Story Points.
 - **Extracción y Análisis de Relevamiento de Campo:** Integración con Google Sheets para procesar la entrevista al CAPS Dr. Luis María Codda (Barrio Bernardino Rivadavia / Lote 4).
 - Generación de [`Plan de Trabajo/Analisis_Entrevista_CAPS_Codda.md`](file:///home/gabrielp2806/Documentos/TUP/Cuarto%20Cuatrimestre/TIF/Proyecto/Plan%20de%20Trabajo/Analisis_Entrevista_CAPS_Codda.md), convalidando empíricamente los 8 requerimientos principales (SIGHO 4.0, Ficha SFI, Clinical Override y Offline-First).
-- **Versionado de Documentación:** Creación del repositorio Git local en `Proyecto/`, publicación del repositorio privado [`Gabiota2806/centinela-docs`](https://github.com/Gabiota2806/centinela-docs) en GitHub con tags semánticos: `v1.0.0` (Plan de Trabajo base cerrado) y `v1.1.0` (incorporación de análisis de campo de CAPS Codda).
+- **Versionado de Documentación:** Creación del repositorio Git local en `Proyecto/`, publicación del repositorio privado [`Gabiota2806/centinela-docs`](https://github.com/Gabiota2806/centinela-docs) en GitHub con tags semánticos: `v1.0.0` y `v1.1.0`.
+- **Justificación Arquitectónica SOLID:** Redacción y versionado de [`Plan de Trabajo/Justificacion_Arquitectonica_Roles_Enum_SOLID.md`](file:///home/gabrielp2806/Documentos/TUP/Cuarto%20Cuatrimestre/TIF/Proyecto/Plan%20de%20Trabajo/Justificacion_Arquitectonica_Roles_Enum_SOLID.md) fundamentando la adopción de Enums para tipos de dominio cerrados desacoplados con Gates/Policies de Laravel.
+- **Inicialización del Repositorio de Código (`Centinela`):** Creación del directorio hermano `../Centinela`, boilerplate limpio de Laravel 13 con Livewire 3, Breeze, TailwindCSS y `docker-compose.yml` para PostgreSQL 16 + PostGIS. Publicación del repositorio privado [`Gabiota2806/centinela`](https://github.com/Gabiota2806/centinela) bajo GitFlow (`main` y `develop`).
+
 
 
 

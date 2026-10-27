@@ -1,0 +1,22 @@
+# Archivos comprimidos y copias de seguridad
+*.zip
+*.tar.gz
+*.rar
+Proyecto.zip
+
+# Sincronización local y herramientas de archivo
+.sync.ffs_db
+*.ffs_tmp
+.DS_Store
+Thumbs.db
+
+# Credenciales y archivos de entorno local
+.env
+.env.local
+.env.jira
+token.json
+
+# Directorios de código del sistema (alojado en directorio hermano)
+Centinela/
+codigo/
+src/

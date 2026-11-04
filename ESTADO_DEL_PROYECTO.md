@@ -3,15 +3,12 @@
 
 ---
 
-## 📅 Última Actualización (Sesión 6 - Cierre de Sesión en PC Escritorio)
-- **Fecha y Hora:** 27 de Octubre de 2026 – 14:15
+## 📅 Última Actualización (Sesión 7 - Sincronización Jira y Directivas Sprint 2)
+- **Fecha y Hora:** 04 de Noviembre de 2026 – 19:35
 - **Dispositivo emisor:** PC Escritorio (Gabriel Pineda)
 - **Hito alcanzado:** 
-  1. **Configuración Integral de Jira:** Estructuración y limpieza del proyecto `Centinela` (`CEN`). Sprint 1 cerrado en "Listo" (24 SP / 36 hs). Sprint 2 activado. Asignación directa y formal de miembros (`accountId`) en cada tarea en lugar de nombres en el título (Valeria Budiño, Enrique González y Gabriel Pineda) y mantenimiento de horas como Story Points. Tarea T2.1 en "En curso" (*In Progress*).
-  2. **Análisis de Relevamiento de Campo (CAPS Codda):** Integración con Google Sheets para procesar la entrevista de enfermería del CAPS Luis María Codda y compilación de `Plan de Trabajo/Analisis_Entrevista_CAPS_Codda.md`, validando empíricamente los 8 requerimientos principales (SIGHO 4.0, Ficha SFI, Clinical Override y Offline-First).
-  3. **Justificación Arquitectónica SOLID (Enums PHP 8.3):** Elaboración y versionado de `Plan de Trabajo/Justificacion_Arquitectonica_Roles_Enum_SOLID.md` fundamentando la adopción de Enums para dominios cerrados/regulados desacoplados con Gates/Policies de Laravel.
-  4. **Repositorio de Documentación:** Publicación del repositorio privado [`Gabiota2806/centinela-docs`](https://github.com/Gabiota2806/centinela-docs) en GitHub con tags semánticos `v1.0.0` y `v1.1.0`.
-  5. **Repositorio de Código Laravel (`Centinela`):** Creación del directorio hermano `../Centinela`, boilerplate limpio de Laravel 13 con Livewire 3, Breeze, TailwindCSS, `docker-compose.yml` para PostgreSQL 16 + PostGIS, Enum `UserRole` y Gates de autorización. Publicación del repositorio privado [`Gabiota2806/centinela`](https://github.com/Gabiota2806/centinela) con ramas `main` y `develop`.
+  1. **Sincronización del Tablero Jira:** Cierre formal de Épica CEN-1 y subtarea CEN-11 en "Listo". Activación de Épica CEN-2, HU01 (CEN-10) y subtareas CEN-12 (Valeria) y CEN-13 (Enrique) en "En curso".
+  2. **Carga Operativa en Notion:** Publicación de la sección "Consignas y Plan de Acción Inmediato - Sprint 2" en la página oficial del TIF con directivas técnicas, pautas de diseño (libertad de branding + colores MTS normados) y protocolo GitFlow para la ventana final de 3 semanas.
 
 ---
 
@@ -104,6 +101,15 @@
 - **Versionado de Documentación:** Creación del repositorio Git local en `Proyecto/`, publicación del repositorio privado [`Gabiota2806/centinela-docs`](https://github.com/Gabiota2806/centinela-docs) en GitHub con tags semánticos: `v1.0.0` y `v1.1.0`.
 - **Justificación Arquitectónica SOLID:** Redacción y versionado de [`Plan de Trabajo/Justificacion_Arquitectonica_Roles_Enum_SOLID.md`](file:///home/gabrielp2806/Documentos/TUP/Cuarto%20Cuatrimestre/TIF/Proyecto/Plan%20de%20Trabajo/Justificacion_Arquitectonica_Roles_Enum_SOLID.md) fundamentando la adopción de Enums para tipos de dominio cerrados desacoplados con Gates/Policies de Laravel.
 - **Inicialización del Repositorio de Código (`Centinela`):** Creación del directorio hermano `../Centinela`, boilerplate limpio de Laravel 13 con Livewire 3, Breeze, TailwindCSS y `docker-compose.yml` para PostgreSQL 16 + PostGIS. Publicación del repositorio privado [`Gabiota2806/centinela`](https://github.com/Gabiota2806/centinela) bajo GitFlow (`main` y `develop`).
+
+### Sesión 7 (04/11/2026 - PC Escritorio):
+- Auditoría y sincronización completa de Jira con el código real en `Centinela` (`develop`).
+- Transición a "Listo" de `CEN-1` (Sprint 1) y `CEN-11` (GitFlow/Jira).
+- Transición a "En curso" de `CEN-2`, `CEN-10`, `CEN-12` (Tailwind/Layouts) y `CEN-13` (PostgreSQL/PostGIS).
+- Publicación y estructuración en Notion de las directivas operativas para las 3 semanas finales:
+  - **Valeria Budiño:** Autonomía visual en branding CAPS, obligatoriedad de los 5 colores Manchester (MTS), layouts y auth por roles.
+  - **Enrique González:** Validación de PostgreSQL/PostGIS y creación de migraciones (`neighborhoods` espacial, `patients`, `triages`, `audit_logs` y `consultations`).
+  - **Gabriel Pineda:** Modelos Eloquent, tests unitarios PostGIS/auditoría y code review de PRs hacia `develop`.
 
 
 

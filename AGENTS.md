@@ -7,9 +7,9 @@
 - **Asignatura:** Trabajo Final Integrador (TIF / TFI). Materia obligatoria con defensa final presencial.
 - **Equipo Docente:** Mg. Federico Horacio Britez y Lic. Eduardo Roig.
 - **Equipo de Alumnos:**
-  - **Antonio Gabriel Pineda** (Usuario principal): Desarrollador Full Stack, Analítica Geoespacial & QA.
-  - **Valeria Budiño**: Desarrolladora Frontend & UX/UI.
-  - **Enrique Maximiliano González**: Desarrollador Backend & Arquitectura de Datos.
+  - **Antonio Gabriel Pineda** (Usuario principal): Desarrollador Full Stack, Analítica Geoespacial & QA. (Entorno: Google Antigravity).
+  - **Valeria Budiño**: Desarrolladora Frontend & UX/UI. (Entorno preferido: Claude Code).
+  - **Enrique Maximiliano González**: Desarrollador Backend & Arquitectura de Datos. (Entorno preferido: Google Antigravity / OpenCode).
 - **Proyecto:** *“Sistema de Gestión de Triage Digital y Alerta Temprana Epidemiológica para Centros de Atención Primaria de la Salud (CAPS)”*.
 
 ---

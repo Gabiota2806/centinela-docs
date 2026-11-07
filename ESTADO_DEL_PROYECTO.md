@@ -128,6 +128,10 @@
   - Enum `UserRole` en PHP 8.3 con 4 roles y Policies desacopladas.
   - Paleta exacta MTS (5 colores) y SVGs vectoriales.
   - Criterios Gherkin y Definition of Done (DoD) para eliminar cualquier riesgo de alucinación agéntica.
+- **Formalización de la Regla de Persistencia Dual en Skills Globales:**
+  - Actualización de `antigravity-laravel-kit` (`planificacion-laravel`, `analisis-laravel`, `deploy-laravel` y `stubs/docs/backlog.md.stub`).
+  - Obligatoriedad de sincronizar `docs/backlog.md` como espejo local en Git cada vez que se planifique en Jira Cloud, garantizando autonomía total y cero alucinaciones para los colaboradores (Valeria y Enrique) y agentes locales (Claude Code, OpenCode).
+  - Publicación y sincronización de cambios en `origin/main` (`b5ca1f2`).
 
 
 

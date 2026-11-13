@@ -3,12 +3,14 @@
 
 ---
 
-## 📅 Última Actualización (Sesión 9 - Slash Commands Claude Code y Backlog Detallado Espejo Jira)
-- **Fecha y Hora:** 07 de Noviembre de 2026 – 15:40
+## 📅 Última Actualización (Sesión 11 - Cierre Sprint 2, Arranque Sprint 3 y Preparación Daily 13/11)
+- **Fecha y Hora:** 13 de Noviembre de 2026 – 01:00
 - **Dispositivo emisor:** PC Escritorio (Gabriel Pineda)
 - **Hito alcanzado:** 
-  1. **Comandos Nativos Claude Code (.claude/commands/):** Creación e integración de `/desarrollo-tarea` y `/auditoria` para que Valeria y Enrique operen con la misma simplicidad en Claude Code.
-  2. **Backlog Local Exhaustivo (Espejo Fiel Jira):** Publicación de `centinela/docs/backlog.md` con desglose técnico ultra-detallado de cada subtarea (modelos, migraciones, enums PHP 8.3, paleta MTS, aserciones PHPUnit y criterios Gherkin) eliminando cualquier posibilidad de alucinación para los agentes.
+  1. **Cierre Formal de Sprint 2 (`CEN-2` / Sprint `187`):** Mergeados PRs `#1` a `#6` hacia `develop` (Design System, Docker PHP 8.5/PG 18/PostGIS 3.7, migraciones/modelos, Auth 4 roles y batería de **111 tests PHPUnit en verde**). Épica `CEN-2` transicionada a *Listo* en Jira Cloud.
+  2. **Inicio del Sprint 3 Activo (`CEN-18` / Sprint `220`, 12/11 al 17/11):** Primera PR abierta (**PR #7**, `CEN-35` árbol MTS por Maxi) revisada con `CHANGES_REQUESTED` sobre 3 ajustes puntuales en `EvaluatePatient.php`.
+  3. **Acotamiento del Prototipo (Martes 17/11):** Se prioriza cerrar **Sprint 3 completo** (Admisión, Barrios, MTS, Ticket, Clinical Override y scope base de ordenamiento para `CEN-41`), iniciando la UI de Cola Médica (`CEN-42`/`CEN-43`) el 18/11 en Sprint 4.
+  4. **Guía Imprimible para Daily (13/11 – 09:00 hs):** Generado documento operativo de 15 min en Google Docs con plan de desbloqueo y explicación simple por integrante.
 
 ---
 
@@ -28,15 +30,13 @@
 
 ---
 
-## 🔜 Próximos Pasos Inmediatos (Para continuar en la Notebook)
-1. **Sincronización en la Notebook:**
-   - En la carpeta de documentación (`Proyecto/`): ejecutar `git pull`.
-   - En la carpeta de código (`Centinela/`): clonar o ejecutar `git pull origin develop`.
-2. **Entorno Local en la Notebook:**
-   - Levantar la base de datos local con `docker compose up -d` en `Centinela/`.
-   - Ejecutar migraciones con `php artisan migrate`.
-3. **Desarrollo del Sprint 2:**
-   - Continuar con **T2.1** ([`CEN-11`](https://gabrielp2806.atlassian.net/browse/CEN-11)) y coordinar con Valeria (**T2.2**, maquetación Livewire/Tailwind) y Enrique (**T2.3** / **T2.4**, persistencia y diagrama ER).
+## 🔜 Próximos Pasos Inmediatos (Ruta hacia el Prototipo del 17 de Noviembre)
+1. **Desbloqueo Hoy (Viernes 13/11):**
+   - **Enrique González:** Subir los 3 ajustes de PR #7 ([`CEN-35`](https://gabrielp2806.atlassian.net/browse/CEN-35)) para merge inmediato a `develop`; luego avanzar con [`CEN-40`](https://gabrielp2806.atlassian.net/browse/CEN-40) (lógica Override + `ImmutableModelException`) y el seeder de [`CEN-36`](https://gabrielp2806.atlassian.net/browse/CEN-36).
+   - **Valeria Budiño:** Iniciar [`CEN-34`](https://gabrielp2806.atlassian.net/browse/CEN-34) (`/pacientes/nuevo`) usando `<select>` simple de barrios; luego tomar [`CEN-37`](https://gabrielp2806.atlassian.net/browse/CEN-37) (Ticket 80 mm) tras el merge de `CEN-35`, y [`CEN-39`](https://gabrielp2806.atlassian.net/browse/CEN-39) (Modal Override).
+   - **Gabriel Pineda:** Mergear PR #7 (`CEN-35`), limpiar la doble instancia de Alpine.js en `develop`, y ejecutar [`CEN-38`](https://gabrielp2806.atlassian.net/browse/CEN-38) (tests MTS) y [`CEN-41`](https://gabrielp2806.atlassian.net/browse/CEN-41) (tests Override y reordenamiento de cola).
+2. **Inicio de Sprint 4 (Miércoles 18/11):**
+   - Arrancar el panel de Cola Médica reactiva (`CEN-42`, `CEN-43`) inmediatamente después de cerrar el Sprint 3 el martes 17/11.
 
 ---
 
@@ -133,6 +133,27 @@
   - Obligatoriedad de sincronizar `docs/backlog.md` como espejo local en Git cada vez que se planifique en Jira Cloud, garantizando autonomía total y cero alucinaciones para los colaboradores (Valeria y Enrique) y agentes locales (Claude Code, OpenCode).
   - Publicación y sincronización de cambios en `origin/main` (`b5ca1f2`).
 
+### Sesión 10 (11/11/2026 - PC Escritorio):
+- **Alineación de Calendario Final hacia la Defensa (08/12/2026):**
+  - Consenso grupal de fecha inamovible de presentación del proyecto: **08 de Diciembre de 2026**.
+  - Programación de **1 semana previa de Code Freeze y QA exhaustivo** (Sprint 8: del 02 al 08 de diciembre) sin cambios arquitectónicos ni de código crítico.
+- **Definición del Prototipo Funcional (Martes 17/11/2026):**
+  - Alcance: **Core Clínico Local Completo** (Cierre de Sprint 2 con persistencia y tests + Sprint 3 Triage Manchester interactivo con Clinical Override inmutable + Cola Médica reactiva en Livewire con llamada de pacientes).
+- **Carga Masiva y Sincronización en Jira Cloud (`CEN`, Tablero 102):**
+  - Creación de 6 Sprints ágiles: Sprint 3 (`220`), Sprint 4 (`221`), Sprint 5 (`222`), Sprint 6 (`223`), Sprint 7 (`224`) y Sprint 8 (`225`).
+  - Creación de 6 Épicas: `CEN-18` a `CEN-23`.
+  - Creación de 9 Historias de Usuario: `CEN-24` (HU02), `CEN-25` (HU09), `CEN-26` (HU03), `CEN-27` (HU04), `CEN-28` (HU05), `CEN-29` (HU06), `CEN-30` (HU07), `CEN-31` (HU08), `CEN-32` (HU10) y `CEN-33` (HU11).
+  - Creación y asignación de 42 subtareas técnicas (`CEN-34` a `CEN-71`) con estimación nativa en Story Points y horas cátedra de acuerdo al Plan de Trabajo.
+- **Actualización Integral de `docs/backlog.md` (Espejo Local para Agentes):**
+  - Redacción exhaustiva de todas las fichas de ingeniería de Sprints 3 al 8 en `centinela/docs/backlog.md`, asegurando que los asistentes agénticos de Valeria Budiño (Claude Code) y Maximiliano González (Antigravity / OpenCode) dispongan de modelos, rutas, reglas de validación, colores MTS, criterios Gherkin y Definition of Done para operar con autonomía y sin alucinaciones sin requerir credenciales de Jira Cloud.
 
-
+### Sesión 11 (13/11/2026 - PC Escritorio):
+- **Cierre Efectivo del Sprint 2:**
+  - Integración completa en `centinela` (`develop`) de PRs `#1` a `#6` (`CEN-12` Design System, `CEN-13` PostGIS, `CEN-17` Docker, `CEN-15` Auth/Roles, `CEN-14` Migraciones/Modelos/ERD y `CEN-16` Pruebas PostGIS/Inmutabilidad/RBAC) con 111 tests PHPUnit pasando.
+  - Transición de Épica `CEN-2` a `Listo` en Jira Cloud (Sprint `187` cerrado).
+- **Auditoría Inicial de Sprint 3 y Preparación de Daily (09:00 hs):**
+  - Revisión de **PR #7 (`CEN-35`, árbol Manchester MTS)** de Enrique González con solicitud de 3 ajustes puntuales en `EvaluatePatient.php` (`with('neighborhood')`, `$this->authorize('access-triage')`, y `?Patient $patient = null`).
+  - Acuerdo de acotar el Hito del **Martes 17/11** al cierre completo de **Sprint 3** (incluyendo scope de ordenamiento en `Triage` para `CEN-41`), iniciando la UI visual de Cola Médica (`CEN-42`/`CEN-43`) el 18/11 en Sprint 4.
+  - Generación de guía imprimible de 4 páginas en Google Docs con fotografía ejecutiva, guion timeboxeado de 15 min, 4 validaciones técnicas Sí/No y explicación simple de tareas/correcciones para Valeria y Enrique.
+  - Limpieza de doble instancia de Alpine.js en `centinela` (`develop`) delegando la inicialización a `@livewireStyles` / `@livewireScripts` en `layouts/app.blade.php`.
 

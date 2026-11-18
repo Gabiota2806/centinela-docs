@@ -3,14 +3,17 @@
 
 ---
 
-## 📅 Última Actualización (Sesión 11 - Cierre Sprint 2, Arranque Sprint 3 y Preparación Daily 13/11)
-- **Fecha y Hora:** 13 de Noviembre de 2026 – 01:00
+## 📅 Última Actualización (Sesión 13 - Cierre Sprint 3 y Planificación Bugfix Sprint 4)
+- **Fecha y Hora:** 18 de Noviembre de 2026 – 18:55
 - **Dispositivo emisor:** PC Escritorio (Gabriel Pineda)
 - **Hito alcanzado:** 
-  1. **Cierre Formal de Sprint 2 (`CEN-2` / Sprint `187`):** Mergeados PRs `#1` a `#6` hacia `develop` (Design System, Docker PHP 8.5/PG 18/PostGIS 3.7, migraciones/modelos, Auth 4 roles y batería de **111 tests PHPUnit en verde**). Épica `CEN-2` transicionada a *Listo* en Jira Cloud.
-  2. **Inicio del Sprint 3 Activo (`CEN-18` / Sprint `220`, 12/11 al 17/11):** Primera PR abierta (**PR #7**, `CEN-35` árbol MTS por Maxi) revisada con `CHANGES_REQUESTED` sobre 3 ajustes puntuales en `EvaluatePatient.php`.
-  3. **Acotamiento del Prototipo (Martes 17/11):** Se prioriza cerrar **Sprint 3 completo** (Admisión, Barrios, MTS, Ticket, Clinical Override y scope base de ordenamiento para `CEN-41`), iniciando la UI de Cola Médica (`CEN-42`/`CEN-43`) el 18/11 en Sprint 4.
-  4. **Guía Imprimible para Daily (13/11 – 09:00 hs):** Generado documento operativo de 15 min en Google Docs con plan de desbloqueo y explicación simple por integrante.
+  1. **Cierre Formal de Sprint 3 (`CEN-18` / Sprint `220`):** Mergeados en `develop` hasta PR #15 (`CEN-34` a `CEN-41`: Admisión, árbol MTS, 105 barrios PostGIS, Ticket 80 mm, Clinical Override modal + auditoría inmutable y scopes de cola), con **262 tests PHPUnit en verde**.
+  2. **Revisión de Flujo y Planificación Bugfix Sprint 4 (`CEN-72` / `CEN-73`–`CEN-78`, 21 SP):**
+     - Unificación de Admisión + Signos Vitales + Motivo de Consulta (arriba de discriminadores MTS) en `/pacientes/nuevo` con búsqueda/precarga editable por DNI, bloqueo ante triage activo (`pending_consultation`, `called`, `in_consultation`) y posición estimada `#N` en confirmación y ticket 80 mm.
+     - Habilitación de `triage_nurse` en `access-admission` (convalidado por encuesta CAPS Codda), `PrintTicket` habilitado en admisión y Padrón `/pacientes` (`PatientDirectory`).
+     - Evolución de `/triage` con buscador por DNI, pestaña *"En espera"* (edición con recálculo y auditoría en `triage_audit_logs`) y pestaña *"Historial"*, más remediación UI (`pr-*`, `pointer-events-none`, `wire:target="save"`).
+  3. **Adaptación de Cola Médica y Consultorio (`CEN-42`–`CEN-47`, 36 SP):** Incorporación de `TriageStatus::CALLED`, acciones selectivas sobre `called` (*Ingresar a consulta*, *Volver a espera*, *Cancelar/Ausente*), visualización de `#N`/`TR-XXXXX` y signos vitales en `ConsultationRoom`, y actualización del test E2E `CEN-46`.
+  4. **Sincronización Multiherramienta:** Jira Cloud, `centinela/docs/backlog.md`, `docs/specs/{auth,pacientes,triage,global_spec}.md`, Notion y Obsidian (`Memoria`) actualizados.
 
 ---
 
@@ -30,13 +33,13 @@
 
 ---
 
-## 🔜 Próximos Pasos Inmediatos (Ruta hacia el Prototipo del 17 de Noviembre)
-1. **Desbloqueo Hoy (Viernes 13/11):**
-   - **Enrique González:** Subir los 3 ajustes de PR #7 ([`CEN-35`](https://gabrielp2806.atlassian.net/browse/CEN-35)) para merge inmediato a `develop`; luego avanzar con [`CEN-40`](https://gabrielp2806.atlassian.net/browse/CEN-40) (lógica Override + `ImmutableModelException`) y el seeder de [`CEN-36`](https://gabrielp2806.atlassian.net/browse/CEN-36).
-   - **Valeria Budiño:** Iniciar [`CEN-34`](https://gabrielp2806.atlassian.net/browse/CEN-34) (`/pacientes/nuevo`) usando `<select>` simple de barrios; luego tomar [`CEN-37`](https://gabrielp2806.atlassian.net/browse/CEN-37) (Ticket 80 mm) tras el merge de `CEN-35`, y [`CEN-39`](https://gabrielp2806.atlassian.net/browse/CEN-39) (Modal Override).
-   - **Gabriel Pineda:** Mergear PR #7 (`CEN-35`), limpiar la doble instancia de Alpine.js en `develop`, y ejecutar [`CEN-38`](https://gabrielp2806.atlassian.net/browse/CEN-38) (tests MTS) y [`CEN-41`](https://gabrielp2806.atlassian.net/browse/CEN-41) (tests Override y reordenamiento de cola).
-2. **Inicio de Sprint 4 (Miércoles 18/11):**
-   - Arrancar el panel de Cola Médica reactiva (`CEN-42`, `CEN-43`) inmediatamente después de cerrar el Sprint 3 el martes 17/11.
+## 🔜 Próximos Pasos Inmediatos (Sprint 4 Activo · `CEN-19`)
+1. **Bloque Bugfix de Entrada (`CEN-72` — 21 SP):**
+   - **Enrique González:** [`CEN-73`](https://gabrielp2806.atlassian.net/browse/CEN-73) (`triage_nurse` en `access-admission`, `PrintTicket` en admisión y Padrón `/pacientes`).
+   - **Gabriel Pineda:** [`CEN-74`](https://gabrielp2806.atlassian.net/browse/CEN-74) (`/pacientes/nuevo` unificado), [`CEN-75`](https://gabrielp2806.atlassian.net/browse/CEN-75) (posición `#N` en cola/ticket), [`CEN-76`](https://gabrielp2806.atlassian.net/browse/CEN-76) (espera/edición/historial/DNI en `/triage`) y [`CEN-78`](https://gabrielp2806.atlassian.net/browse/CEN-78) (suite Feature/Livewire).
+   - **Valeria Budiño:** [`CEN-77`](https://gabrielp2806.atlassian.net/browse/CEN-77) (remediación UI/UX de signos vitales, `wire:target="save"` y tokens `ui/spec.md`).
+2. **Cola Médica y Consultorio (`CEN-42`–`CEN-47`, 36 SP):**
+   - Implementar `MedicalQueue` (`CEN-42`, `CEN-43`) con retorno selectivo de `called` (`CEN-44`), índice compuesto (`CEN-45`), `ConsultationRoom` (`CEN-47`) y pruebas E2E (`CEN-46`).
 
 ---
 
@@ -156,4 +159,15 @@
   - Acuerdo de acotar el Hito del **Martes 17/11** al cierre completo de **Sprint 3** (incluyendo scope de ordenamiento en `Triage` para `CEN-41`), iniciando la UI visual de Cola Médica (`CEN-42`/`CEN-43`) el 18/11 en Sprint 4.
   - Generación de guía imprimible de 4 páginas en Google Docs con fotografía ejecutiva, guion timeboxeado de 15 min, 4 validaciones técnicas Sí/No y explicación simple de tareas/correcciones para Valeria y Enrique.
   - Limpieza de doble instancia de Alpine.js en `centinela` (`develop`) delegando la inicialización a `@livewireStyles` / `@livewireScripts` en `layouts/app.blade.php`.
+
+### Sesión 12 (16/11–17/11/2026 - PC Escritorio):
+- **Cierre Efectivo del Sprint 3 (`CEN-18` / Sprint `220`):**
+  - Integración completa en `develop` hasta PR #15 (`CEN-34` a `CEN-41`): formulario de admisión, 105 barrios PostGIS con autocompletado, ticket digital/80 mm, Clinical Override con justificación diferida e inmutabilidad de `triage_audit_logs`, y scopes de cola ordenada MTS (`262 tests` PHPUnit en verde).
+  - Rotación del Sprint 3 hacia `docs/backlog_archive.md` y activación de Sprint 4 en `docs/backlog.md`.
+
+### Sesión 13 (18/11/2026 - PC Escritorio):
+- **Auditoría de Flujo y Planificación Bugfix Sprint 4 (`CEN-72`):**
+  - Revisión integral de UX/flujo junto al relevamiento empírico del CAPS Codda (`Analisis_Entrevista_CAPS_Codda.md`): confirmación de que enfermería sí admite pacientes en territorio.
+  - Creación en Jira Cloud de la Historia `CEN-72` (21 SP) y subtareas `CEN-73` a `CEN-78` en Sprint 4 (`221`), y adaptación de `CEN-42`, `CEN-43`, `CEN-44`, `CEN-46` y `CEN-47`.
+  - Actualización de `centinela/docs/backlog.md`, `docs/specs/{auth,pacientes,triage,global_spec}.md`, Notion y bóveda Obsidian (`Memoria`).
 

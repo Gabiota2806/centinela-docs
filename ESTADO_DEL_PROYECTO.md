@@ -3,17 +3,18 @@
 
 ---
 
-## 📅 Última Actualización (Sesión 13 - Cierre Sprint 3 y Planificación Bugfix Sprint 4)
-- **Fecha y Hora:** 18 de Noviembre de 2026 – 18:55
+## 📅 Última Actualización (Sesión 14 - Consolidación Paralela PRs #16 a #24: Core Clínico, ML y Leaflet)
+- **Fecha y Hora:** 24 de Noviembre de 2026 – 23:55
 - **Dispositivo emisor:** PC Escritorio (Gabriel Pineda)
 - **Hito alcanzado:** 
-  1. **Cierre Formal de Sprint 3 (`CEN-18` / Sprint `220`):** Mergeados en `develop` hasta PR #15 (`CEN-34` a `CEN-41`: Admisión, árbol MTS, 105 barrios PostGIS, Ticket 80 mm, Clinical Override modal + auditoría inmutable y scopes de cola), con **262 tests PHPUnit en verde**.
-  2. **Revisión de Flujo y Planificación Bugfix Sprint 4 (`CEN-72` / `CEN-73`–`CEN-78`, 21 SP):**
-     - Unificación de Admisión + Signos Vitales + Motivo de Consulta (arriba de discriminadores MTS) en `/pacientes/nuevo` con búsqueda/precarga editable por DNI, bloqueo ante triage activo (`pending_consultation`, `called`, `in_consultation`) y posición estimada `#N` en confirmación y ticket 80 mm.
-     - Habilitación de `triage_nurse` en `access-admission` (convalidado por encuesta CAPS Codda), `PrintTicket` habilitado en admisión y Padrón `/pacientes` (`PatientDirectory`).
-     - Evolución de `/triage` con buscador por DNI, pestaña *"En espera"* (edición con recálculo y auditoría en `triage_audit_logs`) y pestaña *"Historial"*, más remediación UI (`pr-*`, `pointer-events-none`, `wire:target="save"`).
-  3. **Adaptación de Cola Médica y Consultorio (`CEN-42`–`CEN-47`, 36 SP):** Incorporación de `TriageStatus::CALLED`, acciones selectivas sobre `called` (*Ingresar a consulta*, *Volver a espera*, *Cancelar/Ausente*), visualización de `#N`/`TR-XXXXX` y signos vitales en `ConsultationRoom`, y actualización del test E2E `CEN-46`.
-  4. **Sincronización Multiherramienta:** Jira Cloud, `centinela/docs/backlog.md`, `docs/specs/{auth,pacientes,triage,global_spec}.md`, Notion y Obsidian (`Memoria`) actualizados.
+  1. **Gobernanza, CI/CD y Paso 0 Paralelo (PRs #16, #17 y #20):** Regla de alcance de claves Jira (`.github/jira-scopes.conf`, `.githooks/`, `jira-key-guard.yml`), pipeline CI completo (`ci.yml`: Pint + Vite + PHPUnit/PostGIS), congelamiento de contratos S4–S7 (`docs/specs/00_contracts.md`, `consultas/spec.md`, `geo/spec.md`), migración base S4–S7, `TriageStatus::CALLED`, evento `ConsultationCompleted` y BD aislada `centinela_hub`.
+  2. **Sprint 4 casi completo (PRs #18, #19, #21 y #22 — 38 SP hechos; solo restan `CEN-73` y `CEN-47`):**
+     - Admisión+Triage unificados (`/pacientes/nuevo`) y posición estimada `#N` en cola y ticket 80 mm (`CEN-74`, `CEN-75`).
+     - Evolución de `/triage` (`EvaluatePatient`: DNI, pestañas *En espera* con edición auditada e *Historial*), remediación UI signos vitales y suite Feature (`CEN-76`, `CEN-77`, `CEN-78`).
+     - **Cola Médica en Tiempo Real (`HU03`/`CEN-26` — `CEN-42` a `CEN-46`, Valeria):** `MedicalQueue` en `/consultas` con ordenamiento MTS + FIFO, reactividad Livewire + `wire:poll.5s`, transiciones en `Triage` (`called`/`in_consultation`/`pending_consultation`/`cancelled`), índice compuesto sin N+1 y suite E2E.
+  3. **Mitad ML de Sprint 6 mergeada (PR #23 — `CEN-54`, `CEN-55`, `CEN-56`, 16/36 SP):** Pipeline Pandas `EpiWeek` + generador sintético de Formosa, 18 features con retardo 7–14 días + índice bioclimático `vector_suitability_lag_7_14d` sin *data leakage*, entrenamiento `RandomForestClassifier` 3 clases con split cronológico y artefacto `backend_analytics/models/risk_classifier.pkl` (`rf-v1.0`, recall `high = 89,72%`).
+  4. **Mitad Geoespacial de Sprint 7 mergeada (PR #24 — `CEN-60`, `CEN-61`, `CEN-62`, 16/36 SP):** Visor Leaflet `1.9.4` + `leaflet.heat` locales en Vite sobre OSM (`dashboard.blade.php`), caché `localStorage` offline, deduplicación `DOMContentLoaded` + `livewire:navigated`, coropletas GeoJSON anti-XSS (`open-neighborhood-detail`) y heatmap ponderado por `febrile_cases_7d`.
+  5. **Avance y Calidad Verificada (`develop` en `5818ab2`):** **158 / 266 SP (~59,4%)** completados (**4 de 13 ramas paralelas** mergeadas) y **418 pruebas en verde** (374 PHPUnit / 1764 aserciones, 107 archivos Pint PASS, 26 `pytest` ML, 18 `node --test` JS).
 
 ---
 
@@ -33,20 +34,26 @@
 
 ---
 
-## 🔜 Próximos Pasos Inmediatos (Sprint 4 Activo · `CEN-19`)
-1. **Bloque Bugfix de Entrada (`CEN-72` — 21 SP):**
-   - **Enrique González:** [`CEN-73`](https://gabrielp2806.atlassian.net/browse/CEN-73) (`triage_nurse` en `access-admission`, `PrintTicket` en admisión y Padrón `/pacientes`).
-   - **Gabriel Pineda:** [`CEN-74`](https://gabrielp2806.atlassian.net/browse/CEN-74) (`/pacientes/nuevo` unificado), [`CEN-75`](https://gabrielp2806.atlassian.net/browse/CEN-75) (posición `#N` en cola/ticket), [`CEN-76`](https://gabrielp2806.atlassian.net/browse/CEN-76) (espera/edición/historial/DNI en `/triage`) y [`CEN-78`](https://gabrielp2806.atlassian.net/browse/CEN-78) (suite Feature/Livewire).
-   - **Valeria Budiño:** [`CEN-77`](https://gabrielp2806.atlassian.net/browse/CEN-77) (remediación UI/UX de signos vitales, `wire:target="save"` y tokens `ui/spec.md`).
-2. **Cola Médica y Consultorio (`CEN-42`–`CEN-47`, 36 SP):**
-   - Implementar `MedicalQueue` (`CEN-42`, `CEN-43`) con retorno selectivo de `called` (`CEN-44`), índice compuesto (`CEN-45`), `ConsultationRoom` (`CEN-47`) y pruebas E2E (`CEN-46`).
+## 🔜 Próximos Pasos Inmediatos (9 Ramas Restantes hacia Code Freeze 02/12)
+1. **Cierre de Sprint 4 (`CEN-19`):**
+   - **Enrique González:** `CEN-73` (`triage_nurse` en `access-admission`, `PrintTicket` en admisión y `PatientDirectory` en `/pacientes`).
+   - **Valeria Budiño:** `CEN-27` / `CEN-47` (`ConsultationRoom` en `/consultas/{triage}`, diagnóstico presuntivo obligatorio y emisión de `ConsultationCompleted`).
+2. **Sprint 5 (`CEN-20` — Clima, Outbox y FastAPI):**
+   - **Enrique González:** `CEN-28` (Open-Meteo `CEN-48`–`CEN-50`) y `CEN-29` (`AnonymizerService`, `DispatchTelemetryJob` y `POST /api/v1/telemetry` en FastAPI `CEN-51`–`CEN-52`).
+3. **Integración Sprints 6 y 7 (mitades restantes):**
+   - **Enrique González:** `CEN-57` (FastAPI `GET /api/v1/neighborhoods/{id}/risk`), `CEN-58` (sync hacia `neighborhoods`) y `CEN-63` (PostGIS `GET /api/v1/geo/neighborhoods`).
+   - **Valeria Budiño:** `CEN-59` (`EpidemiologicalAlerts`), `CEN-64` (`NeighborhoodDetailModal`) y `CEN-65` (pruebas de rendimiento del mapa).
+4. **Sprint 8 (Code Freeze 02/12 – Defensa 08/12):**
+   - **Gabriel Pineda:** `CEN-66`/`CEN-68` (QA E2E integral + `DemoScenarioSeeder` offline + guion de defensa).
+   - **Enrique González:** `CEN-67`/`CEN-69` (hardening OWASP + reporte Green Software).
+   - **Valeria Budiño:** `CEN-53`/`CEN-70`/`CEN-71` (auditoría Ley 25.326, manual operativo CAPS e informe final APA).
 
 ---
 
 ## 💡 Acuerdos y Decisiones Técnicas Consolidadas
 - **Arquitectura Global:** **Distribuida "Edge-to-Hub"**. Nodos periféricos on-premise en cada CAPS comunicados vía HTTPS REST API con un Hub Central ministerial.
-- **Core Web Local (Edge):** **Laravel 13.x (PHP 8.3+)** con Livewire 3, Alpine.js, TailwindCSS y colas de sincronización asíncrona (*Laravel Queues / Outbox Pattern*) con reintentos automáticos (*Offline-First*).
-- **Base de Datos Local & Central:** **PostgreSQL 16** local en cada CAPS para transaccionalidad clínica (datos identificatorios nunca salen a la WAN). **PostgreSQL 16 + PostGIS** central para ingesta analítica y cruce espacial con barrios de Formosa.
+- **Core Web Local (Edge):** **Laravel 13.x (PHP 8.5.12)** con Livewire 4, Alpine.js, TailwindCSS v3 (sin CDN) y colas de sincronización asíncrona (*Laravel Queues / Outbox Pattern*) con reintentos automáticos (*Offline-First*).
+- **Base de Datos Local & Central:** **PostgreSQL 18 + PostGIS 3.7** (`postgis/postgis:18-3.7`): esquema `centinela` local en cada CAPS (datos identificatorios nunca salen a la WAN) y base aislada `centinela_hub` (`hub_user` sin `CONNECT` sobre `centinela`) para el Hub analítico.
 - **Seguridad e Ingesta:** Endpoint central `POST /api/v1/telemetry` en **FastAPI (Python 3.12)** con validación Pydantic y autenticación de nodos mediante API Key fija en cabecera (`X-CAPS-Key`).
 - **Motor Analítico & Machine Learning:** **Python 3.12+ (FastAPI)** con **Scikit-Learn** (Random Forest / Detección de Anomalías) y **Pandas**.
 - **Visualización Geoespacial Híbrida:** **Leaflet.js + OpenStreetMap + Capas GeoJSON** de barrios de Formosa Capital con mapas de calor y coropletas. Tablero ministerial completo y visor en modo lectura para personal de CAPS cuando hay red.
@@ -170,4 +177,11 @@
   - Revisión integral de UX/flujo junto al relevamiento empírico del CAPS Codda (`Analisis_Entrevista_CAPS_Codda.md`): confirmación de que enfermería sí admite pacientes en territorio.
   - Creación en Jira Cloud de la Historia `CEN-72` (21 SP) y subtareas `CEN-73` a `CEN-78` en Sprint 4 (`221`), y adaptación de `CEN-42`, `CEN-43`, `CEN-44`, `CEN-46` y `CEN-47`.
   - Actualización de `centinela/docs/backlog.md`, `docs/specs/{auth,pacientes,triage,global_spec}.md`, Notion y bóveda Obsidian (`Memoria`).
+
+### Sesión 14 (22/11–24/11/2026 - PC Escritorio):
+- **CI/CD, Gobernanza y Paso 0 Paralelo (PRs #16, #17, #20):** Integración de `jira-key-guard.yml` con `.github/jira-scopes.conf`, pipeline `ci.yml` (Pint + Vite + PHPUnit/PostGIS), congelamiento de contratos S4–S7 (`00_contracts.md`, `consultas/spec.md`, `geo/spec.md`), migración base, `TriageStatus::CALLED`, `ConsultationCompleted`, BD aislada `centinela_hub` y guía de trabajo paralelo por HU.
+- **Sprint 4 (`CEN-19` — PRs #18, #19, #21, #22):** Integración de admisión+triage unificados (`CEN-74`), posición estimada `#N` (`CEN-75`), evolución de `/triage` + remediación UI + tests (`CEN-76`–`CEN-78`) y **Cola Médica en Tiempo Real** (`CEN-26` / `CEN-42`–`CEN-46` implementada por Valeria Budiño).
+- **Sprint 6 — Pipeline ML (`CEN-54`–`CEN-56`, PR #23):** Series temporales `EpiWeek`, generador sintético Formosa, 18 features con retardo 7–14 días + índice bioclimático `vector_suitability_lag_7_14d` sin *data leakage*, entrenamiento `RandomForestClassifier` cronológico y artefacto `risk_classifier.pkl` (`rf-v1.0`, 26 tests `pytest`).
+- **Sprint 7 — Visor Geoespacial (`CEN-60`–`CEN-62`, PR #24):** Visor Leaflet `1.9.4` + `leaflet.heat` locales en Vite sobre OSM con caché `localStorage` offline, deduplicación `livewire:navigated`, coropletas GeoJSON anti-XSS (`open-neighborhood-detail`) y heatmap febril (18 tests `node --test` + `LeafletMapComponentTest`).
+- **Consolidación y Segundo Cerebro:** Verificación global (**418 pruebas en verde**, **158/266 SP** completados), actualización de `docs/backlog.md`, `docs/changelog.md`, `docs/specs/{triage,consultas,geo}/spec.md`, `docs/team/guia_trabajo_paralelo_y_asignacion_hus.md`, `centinela-docs/ESTADO_DEL_PROYECTO.md` y bóveda Obsidian (`Memoria`).
 
